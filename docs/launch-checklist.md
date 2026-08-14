@@ -41,7 +41,7 @@ git push -u origin main
 
 ## 仓库设置
 
-- About：填写 Description、Website（如有）和 Topics；
+- About：填写 Description 和 Topics，Pages 部署前 Website 留空；首页勾选 Releases 和 Deployments，不勾选 Packages；
 - Features：启用 Issues 与 Discussions；
 - Social preview：直接上传 `assets/social-preview.png`（1280×640，小于 1 MB）；
 - Website：部署 `.github/workflows/pages.yml` 后填写 Web 工作台地址；

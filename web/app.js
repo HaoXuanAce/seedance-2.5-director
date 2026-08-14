@@ -198,7 +198,7 @@
       const row = document.createElement("div");
       row.className = `finding ${item.level}`;
       const badge = document.createElement("b");
-      badge.textContent = item.level === "pass" ? "PASS" : item.level === "error" ? "ERR" : "WARN";
+      badge.textContent = item.level === "pass" ? "通过" : item.level === "error" ? "错误" : "提醒";
       const text = document.createElement("span");
       text.textContent = item.text;
       row.append(badge, text);
@@ -213,8 +213,8 @@
     const platform = $("#platform").value;
     const task = $("#task").value;
     let note = "平台参数会更新，提交前请核对当前生成界面。";
-    if (platform === "即梦网页端") note = "即梦产品页当前标注最多12个参考素材、页面展示720P；不要直接套用BytePlus的50素材额度。";
-    if (platform === "BytePlus ModelArk") note = "BytePlus官方指南：最长30秒，最多50个参考素材；编辑任务ratio=adaptive、duration=-1，编辑/延长推荐MOV。";
+    if (platform === "即梦网页端") note = "即梦产品页当前标注最多12个参考素材、页面展示清晰度为720P；不要直接套用国际版的50素材额度。";
+    if (platform === "BytePlus ModelArk") note = "国际版官方指南：最长30秒，最多50个参考素材；编辑任务的画幅与时长跟随输入素材，编辑和延长推荐使用MOV格式。";
     if (["严格首帧", "严格首尾帧", "视频编辑", "音频编辑", "向后延长", "向前延长"].includes(task)) note += " 当前属于锁定任务，画幅或时长会由输入素材决定。";
     $("#platformNote").textContent = note;
   }
@@ -270,19 +270,19 @@
       style: "写实都市产品广告，冷柜白光与街道暖橙色形成冷暖对比，表演克制",
       startState: "同一罐咖啡立在冷柜第二层中央、标签正对镜头；女主身体朝右、右手垂下；镜头在冷柜内部极近景静止，窗外细雨持续",
       assets: [
-        { type: "图片", index: 1, role: "咖啡罐瓶型、银黑配色、标签与Logo位置", exclude: "背景、摆放角度和棚拍光线" },
+        { type: "图片", index: 1, role: "咖啡罐瓶型、银黑配色、标签与品牌标志位置", exclude: "背景、摆放角度和棚拍光线" },
         { type: "图片", index: 2, role: "女主身份、短发与灰色风衣", exclude: "姿势、白色背景和棚拍表情" },
         { type: "视频", index: 1, role: "镜头节奏和金属反光匹配切", exclude: "原人物、产品、场景、文字和音乐" },
-        { type: "音频", index: 1, role: "80 BPM节拍与情绪抬升", exclude: "人声" },
+        { type: "音频", index: 1, role: "每分钟80拍的节拍与情绪抬升", exclude: "人声" },
       ],
       beats: [
-        { start: 0, end: 3, action: "凝露沿Logo右侧下滑，女主拉开冷柜门；结束时标签完整清晰", camera: "极近景，只做轻微后移", audio: "冷柜嗡鸣、细雨和柜门开启声" },
+        { start: 0, end: 3, action: "凝露沿品牌标志右侧下滑，女主拉开冷柜门；结束时标签完整清晰", camera: "极近景，只做轻微后移", audio: "冷柜嗡鸣、细雨和柜门开启声" },
         { start: 3, end: 7, action: "从罐身高光匹配切，女主用右手取出同一罐咖啡；结束时咖啡停在胸前、标签朝外", camera: "女主左后方中近景，与手等速侧跟", audio: "音乐第一拍进入，保留柜门闭合声" },
         { start: 7, end: 11, action: "拇指打开拉环，女主喝一口后抬眼，肩部从松垮变为挺直", camera: "拉环极近特写切到面部中近景", audio: "拉环爆响与低频重拍严格同步" },
         { start: 11, end: 15, action: "女主走入右侧雨夜，镜头留在窗边同款产品；最终标签正对镜头", camera: "低机位缓慢推近后停稳", audio: "音乐第14秒收束，最后保留半秒雨声" },
       ],
       audio: "环境声以冷柜嗡鸣和细雨为底，关键动作声清楚，音乐不盖过产品声音",
-      continuity: "全程同一女主、灰色风衣和同一罐产品；咖啡始终在右手；标签、Logo和配色不变形、不镜像、不复制；人物运动方向由左向右",
+      continuity: "全程同一女主、灰色风衣和同一罐产品；咖啡始终在右手；标签、品牌标志和配色不变形、不镜像、不复制；人物运动方向由左向右",
       endState: "女主离开画面右侧，产品位于中心，标签无遮挡，背景车灯形成暖色散景",
       constraints: "无字幕、无水印、无额外产品、无多余人物特写",
     };
@@ -304,7 +304,7 @@
     const blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `seedance-prompt-${new Date().toISOString().slice(0, 10)}.txt`;
+    link.download = `seedance-提示词-${new Date().toISOString().slice(0, 10)}.txt`;
     link.click();
     URL.revokeObjectURL(link.href);
   }
@@ -324,7 +324,7 @@
     try { localStorage.removeItem(storageKey); } catch (_) { /* Continue clearing the visible form. */ }
     form.reset(); assets.replaceChildren(); timeline.replaceChildren(); addAsset(); addBeat(); output.value = "";
     $("#score").textContent = "—"; $("#scoreBar").style.width = "0"; $("#charCount").textContent = "0 字";
-    findingsBox.innerHTML = '<p class="empty-state">填写左侧场记表，生成可直接粘贴的 Prompt。</p>';
+    findingsBox.innerHTML = '<p class="empty-state">填写左侧场记表，生成可直接粘贴的提示词。</p>';
   });
   $("#copyOutput").addEventListener("click", copyPrompt);
   $("#downloadOutput").addEventListener("click", downloadPrompt);

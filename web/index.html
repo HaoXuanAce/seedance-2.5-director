@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Seedance 2.5 Director 本地中文提示词工作台">
-  <meta name="keywords" content="Seedance 2.5, 即梦提示词, AI视频提示词, 视频生成Prompt, Agent Skill">
+  <meta name="description" content="Seedance 2.5 本地中文提示词工作台">
+  <meta name="keywords" content="Seedance 2.5, 即梦提示词, 人工智能视频提示词, 视频生成提示词, 智能体技能">
   <meta name="theme-color" content="#111315">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Seedance 2.5 Director · 中文 Prompt 工作台">
-  <meta property="og:description" content="本地编排素材职责、整数秒时间轴、镜头、声音与连续性；无需登录，不上传 Prompt。">
-  <title>Seedance 2.5 Director · Prompt 工作台</title>
+  <meta property="og:title" content="Seedance 2.5 中文提示词工作台">
+  <meta property="og:description" content="本地编排素材职责、整数秒时间轴、镜头、声音与连续性；无需登录，不上传提示词。">
+  <title>Seedance 2.5 中文提示词工作台</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <header class="masthead">
     <a class="brand" href="../README.md" data-repo-link="" aria-label="返回项目说明">
-      <span class="brand-mark">S25</span>
-      <span><strong>DIRECTOR</strong><small>LOCAL PROMPT DESK</small></span>
+      <span class="brand-mark">S2.5</span>
+      <span><strong>导演工作台</strong><small>本地中文提示词工具</small></span>
     </a>
     <div class="masthead-meta">
       <span class="live-dot"></span>
@@ -30,11 +30,11 @@
   <main>
     <section class="hero" aria-labelledby="pageTitle">
       <div>
-        <p class="eyebrow">SEEDANCE 2.5 / 中文创作系统</p>
+        <p class="eyebrow">Seedance 2.5｜中文创作系统</p>
         <h1 id="pageTitle">把灵感排成<br><em>可执行的镜头。</em></h1>
       </div>
       <div class="hero-note">
-        <span>DIRECTOR-8</span>
+        <span>导演八步法</span>
         <p>规格 → 素材 → 故事 → 起始状态 → 时间轴 → 摄影 → 声音 → 连续性</p>
       </div>
     </section>
@@ -50,7 +50,7 @@
             <label>平台
               <select id="platform">
                 <option value="即梦网页端">即梦网页端</option>
-                <option value="BytePlus ModelArk">BytePlus ModelArk</option>
+                <option value="BytePlus ModelArk">国际版</option>
                 <option value="其他平台">其他平台</option>
               </select>
             </label>
@@ -76,7 +76,7 @@
             <label>画幅
               <select id="aspect">
                 <option>9:16</option><option>16:9</option><option>1:1</option>
-                <option>4:3</option><option>3:4</option><option>adaptive</option>
+                <option>4:3</option><option>3:4</option><option value="adaptive">跟随输入素材</option>
               </select>
             </label>
           </div>
@@ -171,27 +171,27 @@
       <aside class="output-panel">
         <div class="output-sticky">
           <div class="slate-top">
-            <div><span>SCENE</span><strong id="sceneLabel">UNTITLED</strong></div>
-            <div><span>TAKE</span><strong id="takeLabel">01</strong></div>
-            <div><span>SCORE</span><strong id="score">—</strong></div>
+            <div><span>场景</span><strong id="sceneLabel">未命名</strong></div>
+            <div><span>次数</span><strong id="takeLabel">01</strong></div>
+            <div><span>评分</span><strong id="score">—</strong></div>
           </div>
           <div class="score-track"><i id="scoreBar"></i></div>
           <div id="findings" class="findings" aria-live="polite">
-            <p class="empty-state">填写左侧场记表，生成可直接粘贴的 Prompt。</p>
+            <p class="empty-state">填写左侧场记表，生成可直接粘贴的提示词。</p>
           </div>
           <div class="output-heading">
-            <div><span class="section-index">OUT</span><h2>最终提示词</h2></div>
+            <div><span class="section-index">输出</span><h2>最终提示词</h2></div>
             <span id="charCount">0 字</span>
           </div>
           <textarea id="output" class="prompt-output" readonly placeholder="生成结果将在这里出现"></textarea>
           <div class="output-actions">
-            <button id="copyOutput" class="generate-button" type="button">复制 Prompt</button>
-            <button id="downloadOutput" class="secondary-button" type="button">下载 TXT</button>
+            <button id="copyOutput" class="generate-button" type="button">复制提示词</button>
+            <button id="downloadOutput" class="secondary-button" type="button">下载文本</button>
           </div>
           <p id="copyStatus" class="copy-status" aria-live="polite"></p>
           <details class="parameter-note">
             <summary>参数与平台提醒</summary>
-            <p id="platformNote">即梦网页端当前页面额度与 BytePlus 不同，提交前请核对当前界面。</p>
+            <p id="platformNote">即梦网页端与国际版的素材额度不同，提交前请核对当前界面。</p>
           </details>
         </div>
       </aside>
@@ -199,7 +199,7 @@
   </main>
 
   <footer>
-    <span>SEEDANCE 2.5 DIRECTOR</span>
+    <span>Seedance 2.5 中文导演工作台</span>
     <span>数据只保存在你的浏览器</span>
     <a href="../发布说明.md" data-repo-file="发布说明.md">发布说明</a>
   </footer>
@@ -218,7 +218,7 @@
 
   <template id="beatTemplate">
     <article class="timeline-card">
-      <div class="time-cell"><input class="beat-start" type="number" min="0" value="0" aria-label="开始秒"><span>→</span><input class="beat-end" type="number" min="1" value="3" aria-label="结束秒"><b>SEC</b></div>
+      <div class="time-cell"><input class="beat-start" type="number" min="0" value="0" aria-label="开始秒"><span>→</span><input class="beat-end" type="number" min="1" value="3" aria-label="结束秒"><b>秒</b></div>
       <label>画面与主要变化<textarea class="beat-action" rows="2" placeholder="从上一状态继续，一个主要动作，结束时的可见结果"></textarea></label>
       <div class="field-grid two compact">
         <label>摄影<input class="beat-camera" placeholder="景别、机位、一个主运镜"></label>
