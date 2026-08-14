@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Seedance 2.5 官方 Prompt Guide
+    url: https://docs.byteplus.com/en/docs/ModelArk/2607689
+    about: 参数和模型能力请优先核对官方文档

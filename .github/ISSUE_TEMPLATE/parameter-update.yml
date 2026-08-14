@@ -1,0 +1,33 @@
+name: 报告参数更新
+description: 更新平台限制、参数、格式或模型能力
+title: "[参数更新] "
+labels: ["documentation", "needs-verification"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: 平台与入口
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方来源
+      description: 请提供官方文档链接，或说明带日期的界面截图。
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 核验日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 发生了什么变化
+      placeholder: 旧值、新值、影响的任务与文档位置
+    validations:
+      required: true
+

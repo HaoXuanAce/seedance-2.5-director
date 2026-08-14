@@ -1,0 +1,3 @@
+date,platform,model_entry,project,shot,prompt_version,duration,aspect,asset_set,changed_variable,score,instruction,consistency,timeline,camera,physics,audio,result_link,next_action
+2026-08-13,jimeng,seedance-2.5,coffee-rain,shot-01,v01,15,9:16,assets-v01,baseline,7,1,1,2,1,1,1,,"减少切镜并明确视频1只参考运镜"
+

@@ -1,0 +1,12 @@
+.DS_Store
+.firecrawl/
+dist/
+node_modules/
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+web/*.download.txt
+assets/hero.svg.png

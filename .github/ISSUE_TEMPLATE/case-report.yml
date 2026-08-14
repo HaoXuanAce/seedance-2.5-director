@@ -1,0 +1,71 @@
+name: 实测案例提交
+description: 提交可复现的 Seedance 2.5 生成案例、失败结果或 A/B 对比
+title: "[案例] "
+labels: ["prompt-case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享真实结果。请确认你拥有输入与输出素材的公开权利；含真人、声音、品牌或客户资料时先做授权和隐私检查。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台入口
+      options:
+        - 即梦网页端
+        - BytePlus ModelArk
+        - 其他集成平台
+    validations:
+      required: true
+  - type: input
+    id: verified_at
+    attributes:
+      label: 生成日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: 任务、时长与画幅
+      placeholder: 参考生视频 / 15秒 / 9:16
+    validations:
+      required: true
+  - type: textarea
+    id: assets
+    attributes:
+      label: 素材清单与职责
+      description: 不必上传原始隐私素材，但要说明每个图片、视频、音频负责什么。
+      placeholder: |
+        @图片1：产品多视图，只负责结构和颜色
+        @视频1：只参考低机位跟拍，不参考人物和场景
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 完整提示词
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 结果与生成轮数
+      description: 说明哪些成功、哪些失败、生成了几轮，不要只写“效果很好”。
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: 成片或对比链接
+      description: 可选。请只提交你有权公开的内容。
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 权利确认
+      options:
+        - label: 我确认有权公开本 Issue 中的文字、输入缩略图、成片和链接。
+          required: true
+        - label: 我已移除 API Key、Cookie、客户机密、个人联系方式与未授权人脸/声音。
+          required: true

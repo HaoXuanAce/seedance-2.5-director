@@ -1,0 +1,30 @@
+{
+  "skill_name": "seedance-2-5-director",
+  "description": "用于检查技能描述能否在该触发时触发、在无关任务中保持安静。",
+  "queries": [
+    {"id": 1, "query": "帮我用 Seedance 2.5 写一个15秒香水广告提示词", "should_trigger": true},
+    {"id": 2, "query": "即梦参考生视频里，图片1管人物、视频1只抄运镜，怎么写？", "should_trigger": true},
+    {"id": 3, "query": "把这个30秒短剧脚本改成整数秒分镜提示词", "should_trigger": true},
+    {"id": 4, "query": "Seedance 角色总变脸，素材绑定应该怎么写", "should_trigger": true},
+    {"id": 5, "query": "我想只替换原视频4到7秒的雨伞", "should_trigger": true},
+    {"id": 6, "query": "向后续写视频时怎么让音乐和运镜不断掉", "should_trigger": true},
+    {"id": 7, "query": "多格分镜和多关键帧在即梦里有什么区别", "should_trigger": true},
+    {"id": 8, "query": "白模视频做人走位，角色图做人设，写一版写实科幻片", "should_trigger": true},
+    {"id": 9, "query": "帮我诊断这个视频提示词为什么一镜到底又一直乱切", "should_trigger": true},
+    {"id": 10, "query": "给 Seedance 做一段有对白和环境声的20秒剧情", "should_trigger": true},
+    {"id": 11, "query": "我在即梦2.5做小红书15秒产品种草视频，最后留字幕区，图片1锁产品", "should_trigger": true},
+    {"id": 12, "query": "用即梦做汽车多视图参考，轮毂不能变", "should_trigger": true},
+    {"id": 13, "query": "给我写 Stable Diffusion XL 的人像负面提示词", "should_trigger": false},
+    {"id": 14, "query": "用 Midjourney 生成一张电影海报", "should_trigger": false},
+    {"id": 15, "query": "帮我剪映里添加字幕和关键帧动画", "should_trigger": false},
+    {"id": 16, "query": "写一个普通品牌宣传片的创意提案，不使用任何生成模型", "should_trigger": false},
+    {"id": 17, "query": "比较 Runway 和 Kling 的最新价格", "should_trigger": false},
+    {"id": 18, "query": "用 FFmpeg 把横屏视频裁成竖屏", "should_trigger": false},
+    {"id": 19, "query": "分析这段电影镜头用了什么焦段", "should_trigger": false},
+    {"id": 20, "query": "帮我给 Premiere Pro 写一个批量导出脚本", "should_trigger": false},
+    {"id": 21, "query": "我想用即梦生成一张小红书封面图，不需要视频", "should_trigger": false},
+    {"id": 22, "query": "帮我用Python接入Seedance API，写鉴权、轮询和下载代码", "should_trigger": false},
+    {"id": 23, "query": "做一个网页端视频提示词工作台", "should_trigger": false},
+    {"id": 24, "query": "解释电影里的匹配剪辑是什么", "should_trigger": false}
+  ]
+}

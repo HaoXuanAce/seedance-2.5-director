@@ -1,0 +1,45 @@
+name: Bug 或错误报告
+description: 报告脚本、工作台、文档链接或内容结构问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 出现了什么问题
+      description: 请写实际结果，不要只写“不能用”。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现步骤
+      placeholder: |
+        1. 运行……
+        2. 输入……
+        3. 看到……
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      placeholder: macOS 15 / Python 3.11 / Chrome 版本；纯文档问题可写不适用
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 请先删除 Token、Cookie、个人路径、客户素材和其他敏感信息。
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前检查
+      options:
+        - label: 我搜索过现有 Issue，没有发现同一问题。
+          required: true
+        - label: 我已移除凭证、隐私和未授权素材。
+          required: true
+

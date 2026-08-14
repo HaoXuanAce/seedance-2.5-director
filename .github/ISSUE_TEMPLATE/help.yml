@@ -1,0 +1,39 @@
+name: 使用求助
+description: 遇到 Prompt 组织、工具使用或安装问题时提问
+title: "[求助] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题类型
+      options:
+        - Prompt 写法或失败诊断
+        - Agent Skill 安装或触发
+        - Web 工作台
+        - 命令行工具
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你想完成什么
+      description: 说明平台、任务、时长、画幅和目标；不要上传私密原素材。
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已尝试的方法与结果
+      description: 可以粘贴去敏后的 Prompt、Linter 输出或错误信息。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查
+      options:
+        - label: 我已移除 Token、Cookie、私人影像、客户机密和未授权素材。
+          required: true
+

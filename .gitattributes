@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.svg text
+*.md text diff=markdown
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.skill binary

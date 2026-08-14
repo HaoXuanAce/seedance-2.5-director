@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seedance-2-5-director:project",
+  "title": "Seedance 2.5 Director Project",
+  "type": "object",
+  "required": ["spec", "story", "start_state", "beats", "continuity", "end_state"],
+  "properties": {
+    "spec": {
+      "type": "object",
+      "required": ["platform", "task", "duration", "aspect_ratio"],
+      "properties": {
+        "platform": {"type": "string"},
+        "task": {"type": "string"},
+        "duration": {"type": "integer", "minimum": 1, "maximum": 30},
+        "aspect_ratio": {"type": "string"},
+        "channel": {"type": "string"},
+        "shot_structure": {"type": "string"},
+        "subtitle_policy": {"type": "string"}
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^@(图片|视频|音频|Image|Video|Audio)\\d+$"},
+          "role": {"type": "string"},
+          "exclude": {"type": "string"}
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "required": ["subject", "location", "event", "style"],
+      "properties": {
+        "subject": {"type": "string"},
+        "location": {"type": "string"},
+        "event": {"type": "string"},
+        "style": {"type": "string"}
+      }
+    },
+    "start_state": {"type": "string"},
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "action"],
+        "properties": {
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 1},
+          "action": {"type": "string"},
+          "camera": {"type": "string"},
+          "audio": {"type": "string"}
+        }
+      }
+    },
+    "audio": {"type": "string"},
+    "continuity": {"type": "string"},
+    "end_state": {"type": "string"},
+    "constraints": {"type": "string"}
+  },
+  "additionalProperties": false
+}

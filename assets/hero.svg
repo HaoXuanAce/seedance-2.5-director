@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Seedance 2.5 Director</title>
+  <desc id="desc">面向中国创作者的导演级视频提示词系统</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ece8df" stroke-opacity=".055"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="#111315"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <circle cx="1070" cy="90" r="160" fill="#ff4b36" fill-opacity=".12" filter="url(#soft)"/>
+  <path d="M0 0h1280v14H0z" fill="#ff4b36"/>
+
+  <g transform="translate(72 66)">
+    <rect width="182" height="34" fill="#d8ff45"/>
+    <text x="15" y="23" fill="#111315" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" letter-spacing="2">OPEN SOURCE / CN</text>
+    <text x="202" y="23" fill="#8f9aa3" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="2">PRODUCTION PROMPT SYSTEM</text>
+  </g>
+
+  <g transform="translate(72 148)">
+    <text fill="#ece8df" font-family="Bodoni 72, Songti SC, STSong, serif" font-size="86" font-weight="700" letter-spacing="-3">SEEDANCE 2.5</text>
+    <text y="92" fill="#ff4b36" font-family="Bodoni 72, Songti SC, STSong, serif" font-size="92" font-style="italic" font-weight="700" letter-spacing="-4">DIRECTOR</text>
+    <path d="M0 124h624" stroke="#ece8df" stroke-opacity=".2"/>
+    <text y="168" fill="#ece8df" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="29" font-weight="600">面向中国创作者的导演级视频提示词系统</text>
+    <text y="211" fill="#9ba0a5" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19">素材绑定 · 整数秒时间轴 · 镜头声音 · 连续性 · 失败体检</text>
+  </g>
+
+  <g transform="translate(818 82)">
+    <path d="M0 0h382v472H0z" fill="#181b1e" stroke="#ece8df" stroke-opacity=".24" stroke-width="2"/>
+    <path d="M0 0h382v76H0z" fill="#ece8df"/>
+    <text x="22" y="29" fill="#111315" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2">DIRECTOR'S SLATE</text>
+    <text x="22" y="57" fill="#111315" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="23" font-weight="800">PROMPT / TAKE 01</text>
+    <text x="326" y="51" fill="#ff4b36" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="800">8</text>
+
+    <g transform="translate(24 108)" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <g fill="#ff4b36" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">
+        <text y="18">01</text><text y="58">02</text><text y="98">03</text><text y="138">04</text>
+        <text y="178">05</text><text y="218">06</text><text y="258">07</text><text y="298">08</text>
+      </g>
+      <g fill="#ece8df" font-size="18" font-weight="600">
+        <text x="48" y="18">交付规格</text><text x="48" y="58">素材职责</text>
+        <text x="48" y="98">故事主轴</text><text x="48" y="138">起始状态</text>
+        <text x="48" y="178">时间因果</text><text x="48" y="218">摄影技术</text>
+        <text x="48" y="258">声音编排</text><text x="48" y="298">连续性审核</text>
+      </g>
+      <g stroke="#ece8df" stroke-opacity=".12">
+        <path d="M0 29h334M0 69h334M0 109h334M0 149h334M0 189h334M0 229h334M0 269h334M0 309h334"/>
+      </g>
+    </g>
+
+    <g transform="translate(24 440)">
+      <circle cx="7" cy="7" r="7" fill="#d8ff45"/>
+      <text x="26" y="12" fill="#9ba0a5" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1">LOCAL · ZERO DEP · READY</text>
+    </g>
+  </g>
+
+  <g transform="translate(72 568)" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+    <text fill="#d8ff45" font-size="14" font-weight="700">19 MODULES</text>
+    <text x="146" fill="#ece8df" fill-opacity=".28">/</text>
+    <text x="172" fill="#d8ff45" font-size="14" font-weight="700">29 TEMPLATES</text>
+    <text x="332" fill="#ece8df" fill-opacity=".28">/</text>
+    <text x="358" fill="#d8ff45" font-size="14" font-weight="700">30 RECIPES</text>
+    <text x="490" fill="#ece8df" fill-opacity=".28">/</text>
+    <text x="516" fill="#d8ff45" font-size="14" font-weight="700">29 TESTS</text>
+  </g>
+</svg>

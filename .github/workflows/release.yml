@@ -1,0 +1,27 @@
+name: package-release-skill
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify repository
+        run: make verify
+      - name: Check tag matches VERSION
+        run: test "v$(cat VERSION)" = "${{ github.event.release.tag_name }}"
+      - name: Build Skill archive
+        run: python3 tools/package_skill.py --output "dist/seedance-2-5-director-${{ github.event.release.tag_name }}.skill"
+      - name: Upload archive to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.skill --clobber

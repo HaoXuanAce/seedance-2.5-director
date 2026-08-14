@@ -1,0 +1,6 @@
+asset_id,file_name,type,subject_group,primary_role,explicit_exclusions,upload_order,source,rights_status,notes
+image-01,product-front.webp,image,product-a,"产品正面、瓶型、标签、Logo位置","背景、摆放角度、棚拍光线",1,brand-owned,cleared,"主身份图"
+image-02,product-side.webp,image,product-a,"产品侧面、厚度、材质","背景、文字",2,brand-owned,cleared,"与image-01为同一产品"
+video-01,camera-reference.mov,video,camera,"镜头路径、景别变化、剪辑节奏","人物、产品、场景、服装、字幕",1,licensed,cleared,"只做摄影参考"
+audio-01,beat-reference.wav,audio,music,"节拍、段落、情绪曲线","人声",1,licensed,cleared,"用于卡点"
+

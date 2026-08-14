@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check Web JavaScript syntax
+        run: node --check web/app.js
+      - name: Validate repository
+        run: python3 tools/check_repo.py
+      - name: Lint canonical prompt
+        run: python3 tools/prompt_lint.py examples/prompts/coffee-ad.txt --duration 15 --platform jimeng
+      - name: Validate and lint structured project
+        run: python3 tools/project_cli.py render projects/coffee-ad.project.json | python3 tools/prompt_lint.py --duration 15 --platform jimeng
+      - name: Verify safe installer plan
+        run: python3 tools/install_skill.py --target agents --dry-run

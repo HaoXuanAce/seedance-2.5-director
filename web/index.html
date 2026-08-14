@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seedance 2.5 Director 本地中文提示词工作台">
+  <meta name="keywords" content="Seedance 2.5, 即梦提示词, AI视频提示词, 视频生成Prompt, Agent Skill">
+  <meta name="theme-color" content="#111315">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seedance 2.5 Director · 中文 Prompt 工作台">
+  <meta property="og:description" content="本地编排素材职责、整数秒时间轴、镜头、声音与连续性；无需登录，不上传 Prompt。">
+  <title>Seedance 2.5 Director · Prompt 工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="brand" href="../README.md" data-repo-link="" aria-label="返回项目说明">
+      <span class="brand-mark">S25</span>
+      <span><strong>DIRECTOR</strong><small>LOCAL PROMPT DESK</small></span>
+    </a>
+    <div class="masthead-meta">
+      <span class="live-dot"></span>
+      <span>本地运行 · 不上传数据</span>
+      <button id="themeButton" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">SEEDANCE 2.5 / 中文创作系统</p>
+        <h1 id="pageTitle">把灵感排成<br><em>可执行的镜头。</em></h1>
+      </div>
+      <div class="hero-note">
+        <span>DIRECTOR-8</span>
+        <p>规格 → 素材 → 故事 → 起始状态 → 时间轴 → 摄影 → 声音 → 连续性</p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <form id="promptForm" class="control-panel" autocomplete="off">
+        <section class="panel-section section-spec">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <div><h2>交付规格</h2><p>先固定容器，再安排内容</p></div>
+          </div>
+          <div class="field-grid four">
+            <label>平台
+              <select id="platform">
+                <option value="即梦网页端">即梦网页端</option>
+                <option value="BytePlus ModelArk">BytePlus ModelArk</option>
+                <option value="其他平台">其他平台</option>
+              </select>
+            </label>
+            <label>任务类型
+              <select id="task">
+                <option>参考生视频</option>
+                <option>文生视频</option>
+                <option>严格首帧</option>
+                <option>严格首尾帧</option>
+                <option>视频编辑</option>
+                <option>音频编辑</option>
+                <option>向后延长</option>
+                <option>向前延长</option>
+                <option>多格分镜</option>
+                <option>多关键帧</option>
+                <option>白模渲染</option>
+                <option>无缝衔接</option>
+              </select>
+            </label>
+            <label>时长（秒）
+              <input id="duration" type="number" min="1" max="30" value="15">
+            </label>
+            <label>画幅
+              <select id="aspect">
+                <option>9:16</option><option>16:9</option><option>1:1</option>
+                <option>4:3</option><option>3:4</option><option>adaptive</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid two">
+            <label>发布渠道
+              <input id="channel" placeholder="小红书信息流 / B站 / 电商详情页">
+            </label>
+            <label>镜头结构
+              <input id="shotStructure" placeholder="允许3次切镜 / 一镜到底">
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="switch"><input id="noSubtitle" type="checkbox" checked><span></span>无字幕</label>
+            <label class="switch"><input id="oneTake" type="checkbox"><span></span>一镜到底</label>
+            <label class="switch"><input id="stableEnding" type="checkbox" checked><span></span>结尾停稳</label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <div><h2>素材绑定</h2><p>每个素材只负责明确维度</p></div>
+            <button id="addAsset" class="small-button" type="button">＋ 添加素材</button>
+          </div>
+          <div class="asset-table-header" aria-hidden="true">
+            <span>素材</span><span>只参考</span><span>明确不参考</span><span></span>
+          </div>
+          <div id="assetRows" class="dynamic-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <div><h2>故事主轴</h2><p>写变化，不写静态海报</p></div>
+          </div>
+          <div class="field-grid two">
+            <label>主体
+              <input id="subject" placeholder="雨夜加班后的年轻女性">
+            </label>
+            <label>地点
+              <input id="location" placeholder="街角便利店">
+            </label>
+            <label>核心事件
+              <input id="event" placeholder="打开冰咖啡，从疲惫变为清醒">
+            </label>
+            <label>视觉风格
+              <input id="style" placeholder="写实都市广告，冷暖对比，克制表演">
+            </label>
+          </div>
+          <label>第 0 秒状态
+            <textarea id="startState" rows="3" placeholder="主体位置、朝向、姿势、道具手位；镜头景别与机位；天气、环境和主光方向"></textarea>
+          </label>
+        </section>
+
+        <section class="panel-section timeline-section">
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <div><h2>整数秒时间轴</h2><p>每段一个主要变化和可见结果</p></div>
+            <button id="addBeat" class="small-button" type="button">＋ 添加段落</button>
+          </div>
+          <div id="timelineRows" class="timeline-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="section-index">05</span>
+            <div><h2>声音与连续性</h2><p>给动作声音，也给成片接口</p></div>
+          </div>
+          <label>全局声音策略
+            <textarea id="audio" rows="3" placeholder="对白、环境声、动作声、音乐何时进入和停止"></textarea>
+          </label>
+          <label>连续性锚点
+            <textarea id="continuity" rows="3" placeholder="身份、服装、产品、道具、左右手、方向、天气和主光"></textarea>
+          </label>
+          <div class="field-grid two">
+            <label>最终状态
+              <textarea id="endState" rows="3" placeholder="最终人物、物体、镜头与声音状态"></textarea>
+            </label>
+            <label>必要排除项
+              <textarea id="constraints" rows="3" placeholder="无额外主体、无随机文字；不要粘贴通用负面词大全"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button id="loadExample" class="secondary-button" type="button">载入咖啡广告示例</button>
+          <button id="resetForm" class="secondary-button" type="button">清空</button>
+          <button class="generate-button" type="submit"><span>生成提示词</span><b>⌘ ↵</b></button>
+        </div>
+      </form>
+
+      <aside class="output-panel">
+        <div class="output-sticky">
+          <div class="slate-top">
+            <div><span>SCENE</span><strong id="sceneLabel">UNTITLED</strong></div>
+            <div><span>TAKE</span><strong id="takeLabel">01</strong></div>
+            <div><span>SCORE</span><strong id="score">—</strong></div>
+          </div>
+          <div class="score-track"><i id="scoreBar"></i></div>
+          <div id="findings" class="findings" aria-live="polite">
+            <p class="empty-state">填写左侧场记表，生成可直接粘贴的 Prompt。</p>
+          </div>
+          <div class="output-heading">
+            <div><span class="section-index">OUT</span><h2>最终提示词</h2></div>
+            <span id="charCount">0 字</span>
+          </div>
+          <textarea id="output" class="prompt-output" readonly placeholder="生成结果将在这里出现"></textarea>
+          <div class="output-actions">
+            <button id="copyOutput" class="generate-button" type="button">复制 Prompt</button>
+            <button id="downloadOutput" class="secondary-button" type="button">下载 TXT</button>
+          </div>
+          <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+          <details class="parameter-note">
+            <summary>参数与平台提醒</summary>
+            <p id="platformNote">即梦网页端当前页面额度与 BytePlus 不同，提交前请核对当前界面。</p>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>SEEDANCE 2.5 DIRECTOR</span>
+    <span>数据只保存在你的浏览器</span>
+    <a href="../发布说明.md" data-repo-file="发布说明.md">发布说明</a>
+  </footer>
+
+  <template id="assetTemplate">
+    <div class="asset-row">
+      <div class="asset-id">
+        <select class="asset-type" aria-label="素材类型"><option>图片</option><option>视频</option><option>音频</option></select>
+        <input class="asset-index" type="number" min="1" value="1" aria-label="素材序号">
+      </div>
+      <input class="asset-role" placeholder="身份、动作、运镜、场景……" aria-label="参考职责">
+      <input class="asset-exclude" placeholder="背景、姿势、人物、文字……" aria-label="排除职责">
+      <button class="remove-button" type="button" aria-label="删除素材">×</button>
+    </div>
+  </template>
+
+  <template id="beatTemplate">
+    <article class="timeline-card">
+      <div class="time-cell"><input class="beat-start" type="number" min="0" value="0" aria-label="开始秒"><span>→</span><input class="beat-end" type="number" min="1" value="3" aria-label="结束秒"><b>SEC</b></div>
+      <label>画面与主要变化<textarea class="beat-action" rows="2" placeholder="从上一状态继续，一个主要动作，结束时的可见结果"></textarea></label>
+      <div class="field-grid two compact">
+        <label>摄影<input class="beat-camera" placeholder="景别、机位、一个主运镜"></label>
+        <label>声音<input class="beat-audio" placeholder="对白/环境/动作/音乐触发"></label>
+      </div>
+      <button class="remove-button beat-remove" type="button" aria-label="删除时间段">×</button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
