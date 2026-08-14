@@ -127,11 +127,11 @@ def main() -> int:
         if not (ROOT / "web" / web_file).is_file():
             errors.append(f"Web 工作台缺少文件: web/{web_file}")
 
-    preview_path = ROOT / "assets" / "social-preview.png"
+    preview_path = ROOT / "assets" / "social-preview-skill.png"
     try:
         preview = preview_path.read_bytes()
         if preview[:8] != b"\x89PNG\r\n\x1a\n" or len(preview) < 24:
-            errors.append("assets/social-preview.png 不是有效PNG")
+            errors.append("assets/social-preview-skill.png 不是有效PNG")
         else:
             width, height = struct.unpack(">II", preview[16:24])
             if (width, height) != (1280, 640):
@@ -162,9 +162,6 @@ def main() -> int:
     )
     if expected_stats not in readme:
         errors.append(f"README 规模统计未同步，应包含：{expected_stats}")
-    if f"tests-{test_count}%20passed" not in readme or f"# {test_count}项工具与仓库结构测试" not in readme:
-        errors.append(f"README 测试数字未同步，当前应为{test_count}")
-
     for required_doc in ("NOTICE.md", "SUPPORT.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"):
         if not (ROOT / required_doc).is_file():
             errors.append(f"缺少社区健康文件: {required_doc}")

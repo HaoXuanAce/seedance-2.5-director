@@ -1,24 +1,21 @@
-# Seedance Prompt 工作台
+# Seedance 2.5 零 Token 精简网页版
 
-一个完全本地、零依赖的中文 Seedance 2.5 Prompt Builder。
+这是 `seedance-2-5-director` Agent Skill 的备用精简版。它在浏览器中按固定规则组织 Seedance 2.5 提示词，不调用 AI 模型，因此不消耗 Token。
+
+> [!IMPORTANT]
+> 本项目的主体是 [Agent Skill](../SKILL.md)。网页版不具备 Skill 的意图理解、专业知识按需读取、失败诊断和方案取舍能力。优先按 [README 安装说明](../README.md#安装-skill) 安装 Skill；只在不方便使用 AI 工具时使用本页。
 
 ## 打开方式
 
-最简单：双击 `web/index.html`。
-
-本地服务器方式：
-
-```bash
-python3 -m http.server 8000
-```
-
-浏览器访问：
+直接使用在线版：
 
 ```text
-http://127.0.0.1:8000/web/
+https://haoxuanace.github.io/seedance-2.5-director/
 ```
 
-## 发布为在线演示
+下载仓库后，也可以直接双击 `web/index.html` 在本地打开。
+
+## 发布为在线精简版
 
 仓库包含手动触发的 GitHub Pages 工作流，不会在普通提交中自动部署：
 
@@ -48,10 +45,4 @@ http://127.0.0.1:8000/web/
 
 ## 边界
 
-浏览器评分器用于快速结构检查，规则比 Python 版更轻量。正式检查建议运行：
-
-```bash
-python3 tools/prompt_lint.py prompt.txt --duration 15 --platform jimeng
-```
-
-平台参数会变化；工作台中的提醒基于仓库最后核验信息，提交生成前仍需检查当前平台界面。
+浏览器版只做固定规则的快速结构检查，不具备 Agent Skill 的语义判断和专业知识路由能力。平台参数也会变化，提交生成前仍需检查当前平台界面。

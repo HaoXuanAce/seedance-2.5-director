@@ -19,7 +19,7 @@ HaoXuanAce
 **Description**
 
 ```text
-面向中国创作者的 Seedance 2.5 中文提示词系统：本地 Web 工作台、29类模板、素材绑定、30秒时间轴、编辑/延长、失败体检与 Agent Skill。
+安装到 AI 工具中的 Seedance 2.5 中文导演 Skill：自动完成任务路由、素材绑定、时间轴、镜头声音、连续性和失败诊断；附零 Token 精简网页版。
 ```
 
 **Topics**
@@ -43,8 +43,8 @@ git push -u origin main
 
 - About：填写 Description 和 Topics，Pages 部署前 Website 留空；首页勾选 Releases 和 Deployments，不勾选 Packages；
 - Features：启用 Issues 与 Discussions；
-- Social preview：直接上传 `assets/social-preview.png`（1280×640，小于 1 MB）；
-- Website：部署 `.github/workflows/pages.yml` 后填写 Web 工作台地址；
+- Social preview：直接上传 `assets/social-preview-skill.png`（1280×640，小于 1 MB）；
+- Website：部署 `.github/workflows/pages.yml` 后填写零 Token 精简网页版地址；
 - Ruleset：首发时禁止强制推送和删除 `main`，有外部贡献后再要求 `validate` 通过；
 - Releases：创建 `v0.1.0`，正文直接摘取 `CHANGELOG.md`；
 - Discussions 分类：案例展示、提示词求助、参数更新、路线图；
@@ -54,18 +54,18 @@ git push -u origin main
 
 ## 首发内容建议
 
-不要只发一句“开源了”。用一个明确的前后对比展示价值：
+不要只发一句“开源了”。用一个完整的 Skill 使用过程展示价值：
 
-1. 放出一条常见失败提示词；
-2. 展示 Prompt Linter 抓到的 4 个问题；
-3. 展示 DIRECTOR-8 修订后的版本；
-4. 附一张成片关键帧或 10 秒前后对比；
-5. 邀请社区提交自己实测的行业案例。
+1. 展示一条安装命令；
+2. 直接在 AI 工具中说创意和素材；
+3. 展示 Skill 自动路由任务、绑定素材和安排时间轴；
+4. 展示可直接粘贴的最终提示词和成片对比；
+5. 最后说明不消耗 Token 的网页版只是备用精简版。
 
 推荐标题：
 
 ```text
-我把 Seedance 2.5 的提示词写法做成了一套开源“导演系统”，不再靠堆电影感词汇
+我把 Seedance 2.5 的导演工作流做成了 Agent Skill：安装进 AI 工具，直接说需求
 ```
 
 首发渠道可优先覆盖：即梦相关社群、小红书 AI 视频创作者、掘金、V2EX、知乎、B 站动态和 GitHub 中文社区。不同渠道改写开头，不要机械复制同一篇推广文。

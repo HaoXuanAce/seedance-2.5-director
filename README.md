@@ -1,184 +1,194 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Seedance 2.5 Director — 中文视频提示词创作系统" width="100%" />
+  <img src="assets/hero.svg" alt="Seedance 2.5 中文 Agent Skill，安装到 AI 工具后直接使用" width="100%" />
 </p>
 
-<h1 align="center">Seedance 2.5 Director</h1>
+<h1 align="center">Seedance 2.5 Director Skill</h1>
 
-<p align="center"><strong>即梦 / Seedance 2.5 中文视频提示词创作系统</strong></p>
+<p align="center"><strong>安装到 AI 工具中的 Seedance 2.5 中文导演技能</strong></p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-7c3aed.svg"></a>
-  <img alt="Language" src="https://img.shields.io/badge/中文优先-简体中文-e11d48.svg">
-  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent_Skill-compatible-0ea5e9.svg">
+  <img alt="Skill first" src="https://img.shields.io/badge/定位-Agent_Skill-0ea5e9.svg">
+  <img alt="Chinese" src="https://img.shields.io/badge/输出-中文优先-e11d48.svg">
   <img alt="Seedance" src="https://img.shields.io/badge/Seedance-2.5-f59e0b.svg">
+  <img alt="Install" src="https://img.shields.io/badge/安装-即装即用-d8ff45.svg">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-7c3aed.svg">
   <img alt="Community project" src="https://img.shields.io/badge/非官方-社区项目-64748b.svg">
-  <img alt="Dependencies" src="https://img.shields.io/badge/核心工具-零第三方依赖-d8ff45.svg">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-29%20passed-22c55e.svg">
-  <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-ff4b36.svg">
 </p>
 
 <p align="center">
-  <strong>面向中国创作者的导演级 AI 视频 Prompt 系统。</strong><br>
-  不是“电影感、8K、大师级”的词语堆砌，而是把素材、时间、镜头、声音和连续性写成模型能执行的指令。
+  它不是网页工具，也不是一份提示词合集。<br>
+  <strong>它的主要用法是安装进 Codex、Claude Code 或其他支持 Agent Skills 的 AI 工具，然后直接说你想做的视频。</strong>
 </p>
 
 <p align="center">
-  中文文档 · 本地 Web 工作台 · 多模态素材绑定 · 30 秒时间轴 · 编辑/延长 · 配方推荐 · Prompt Linter
-</p>
-
-<p align="center">
-  <a href="#60-秒开始使用"><strong>立即开始</strong></a> ·
-  <a href="web/README.md">Web 工作台</a> ·
+  <a href="#安装-skill"><strong>安装 Skill</strong></a> ·
+  <a href="#怎么使用">使用示例</a> ·
+  <a href="SKILL.md">Skill 本体</a> ·
   <a href="templates/README.md">29 类模板</a> ·
   <a href="examples/README.md">20 个案例</a> ·
-  <a href="references/troubleshooting.md">失败排查</a> ·
-  <a href="发布说明.md">发布自己的仓库</a>
+  <a href="#零-token-精简网页版">零 Token 精简网页版</a>
 </p>
 
 ---
 
-> [!TIP]
-> **第一次来？** 克隆后双击 `web/index.html`，点击“载入咖啡广告示例”，无需安装依赖即可看到一条完整 Prompt 如何被组织和检查。
-
-> [!NOTE]
-> 本仓库把“官方确认”“工程建议”“待实测案例”分开标注。首批 20 个原创案例目前是结构完整的 `待实测` 案例，不伪造成片、不承诺一次成功；欢迎社区提交带平台、日期和结果的真实案例。
-
-<p align="center">
-  <img src="assets/workbench-preview.jpg" alt="Seedance 2.5 Director 本地中文 Prompt 工作台，包含交付规格、素材绑定和评分面板" width="100%">
-</p>
-
-<p align="center"><sub>本地 Web 工作台：无需登录、无需 API Key，Prompt 不离开浏览器。</sub></p>
-
-## 它不是另一个 Prompt 合集
-
-| 常见做法 | Seedance 2.5 Director |
-| --- | --- |
-| 复制一段“神词”，换主体继续抽卡 | 用 `DIRECTOR-8` 把规格、素材、故事、时间、摄影、声音和连续性逐层确定 |
-| 写“参考视频1”，让多个素材互相争夺控制权 | 每个图片、视频、音频都有唯一主要职责和明确排除项 |
-| 成片失败后继续叠加质量词 | Prompt Linter 先检查时间轴、镜头冲突、素材额度和结束状态 |
-| 只给一堆模板 | 同时提供模板、完整案例、配方推荐、Web 工作台和结构化项目 |
-| 即梦与 API 参数混写 | 分开记录即梦网页端与 BytePlus/ModelArk 的已确认信息 |
-| 每次从空白文档开始 | 用角色/产品圣经、素材清单、生成日志和项目 JSON 支持系列化生产 |
-
-最适合：即梦/Seedance 创作者、AI 视频工作室、电商与品牌团队、短剧团队、内容运营，以及希望让 Agent 稳定产出视频 Prompt 的开发者。
-
-> [!WARNING]
-> 本项目负责生成、组织和检查 **Prompt**，不会代替即梦或 API 生成视频，不包含破解、共享账号、模型权重或隐藏接口，也不要求你提供平台凭证。
-
-## 为什么做这个项目
-
-Seedance 2.5 已经不只是“输入一句话，等模型抽卡”。它支持更长的单条视频、更多参考素材、整数秒时间轴、局部编辑、前后延长、分镜与关键帧、白模渲染和多语言原生音频。真正的难点变成了：
-
-- 50 个素材里，模型怎么知道每一个该参考什么、不该参考什么？
-- 30 秒剧情怎么分配，才不会前松后赶、角色漂移、动作断裂？
-- “参考风格”与“严格锁定首尾帧”不是一回事，参数应该怎么选？
-- 成片不对时，应该改提示词、换素材，还是改任务类型？
-
-**Seedance 2.5 Director** 把这些问题变成一套可重复使用的 `DIRECTOR-8` 方法，并提供 Agent Skill、模板库、完整案例、排错手册和本地检查工具。
-
-> [!IMPORTANT]
-> 即梦网页端与 BytePlus/ModelArk 的产品入口、参数和素材上限并不完全相同。本仓库把“模型能力”和“平台限制”分开记录，避免把一个平台的参数误用到另一个平台。详情见 [平台与参数](references/platforms.md)。
-
-## 你能得到什么
-
-| 能力 | 解决的问题 | 入口 |
-| --- | --- | --- |
-| Agent Skill | 把一句模糊想法改写成可直接生成的专业提示词 | [SKILL.md](SKILL.md) |
-| `DIRECTOR-8` | 系统覆盖规格、素材、时间轴、镜头、声音和连续性 | [方法论](references/director-8.md) |
-| 本地 Web 工作台 | 表单化编排、即时评分、复制下载、草稿保存，全程不上传数据 | [打开工作台](web/README.md) |
-| 专业知识库 | 19个按需加载模块，覆盖创意、摄影、物理、转场、系列生产与安全 | [知识库导航](references/README.md) |
-| 多模态素材绑定 | 防止串角色、误抄背景、动作与人物混淆 | [素材绑定](references/asset-binding.md) |
-| 任务路由 | 区分参考生成、首尾帧、编辑、延长、分镜、白模 | [任务指南](references/task-guides.md) |
-| 中文模板库 | 广告、短剧、MV、知识内容、漫改、编辑等开箱即用 | [模板目录](templates/README.md) |
-| 完整案例 | 从用户需求、素材清单到最终提示词与变体 | [案例目录](examples/README.md) |
-| 失败修复 | 针对角色漂移、节奏失控、画面过载、音频错位逐项修 | [排错手册](references/troubleshooting.md) |
-| Prompt Linter | 在提交生成前检查时间轴、素材数量、指令冲突和结构完整度 | [工具说明](tools/README.md) |
-| 配方推荐 CLI | 用自然语言在行业配方中找最接近的模板和案例 | [工具说明](tools/README.md#配方搜索与推荐) |
-| 生产工具包 | 创意简报、素材清单、角色/产品圣经、生成日志和评审表 | [团队工作流](production/README.md) |
-| JSON 项目 | 可版本管理、校验并渲染为中文 Prompt 的项目格式 | [项目示例](projects/README.md) |
-
-当前仓库包含：**19 个专业知识模块、29 类行业模板、20 个完整案例、30 条机器可读配方、18 个任务评测、24 个正负触发评测、2 个结构化项目**。
-
-## 覆盖范围
-
-### 专业创作能力
-
-- 创意简报、故事结构、不同视频时长的内容密度；
-- 景别、机位、运镜、一镜到底、转场和空间轴线；
-- 构图、主光方向、色彩关系、材质高光与可执行视觉风格；
-- 液体、食物、车辆、布料、烟雾、机械与人体运动的物理可信度；
-- 人物身份、产品结构、多视图、道具状态和环境连续性；
-- 中文对白时长、多人音色绑定、音乐卡点、环境声与音频编辑；
-- 生成评分、最小变量 A/B 测试、素材诊断和版本记录；
-- 真人、声音、品牌、纪实、医学科普与生成内容的权利边界。
-
-### 行业场景
-
-电商产品、直播带货、美妆护肤、食品餐饮、3C 数码、汽车、房产建筑、文旅、非遗、农业溯源、短剧、MV、游戏动画、奇幻特效、运动健身、宠物亲子、儿童玩具、工业制造、企业品牌、医学健康、纪录片、婚礼纪念、节庆礼盒、珠宝腕表、知识科普、小红书/抖音/视频号、Logo 片头与循环动效。
-
-完整导航见 [模板库](templates/README.md) 与 [案例库](examples/README.md)。
-
-## 60 秒开始使用
-
-### 方式一：打开本地 Web 工作台
-
-无需安装依赖，直接双击 `web/index.html`；更稳定的方式是在仓库根目录运行：
-
-```bash
-python3 -m http.server 8000
-```
-
-然后访问 `http://127.0.0.1:8000/web/`。可以选择平台与任务、添加素材职责、编排整数秒时间轴、即时检查结构并复制最终 Prompt。所有内容只保存在当前浏览器。
-
-### 方式二：交给 AI Agent（推荐）
-
-在 GitHub 页面点击 `Code → Download ZIP`，或复制 `Code` 菜单里的 HTTPS 地址进行克隆。进入仓库后运行本地安装器：
-
-```bash
-python3 tools/install_skill.py --target agents
-```
-
-常见客户端可以改用 `--target claude` 或 `--target codex`。安装器只复制 Skill 所需内容，不访问网络、不要求 API Key，也不会静默覆盖已有目录；完整说明见 [工具文档](tools/README.md#安装-agent-skill)。
-
-每个 GitHub Release 还会自动附带版本化的 `seedance-2-5-director-vX.Y.Z.skill` 文件，适合希望固定版本或离线保存的用户。
-
-发布到 GitHub 后，也可以使用兼容 [skills.sh](https://skills.sh/) 的方式安装：
+## 一条命令安装
 
 ```bash
 npx skills add HaoXuanAce/seedance-2.5-director
 ```
 
-然后直接说：
+安装后，在 AI 工具里直接说：
 
 ```text
-帮我写一个 Seedance 2.5 提示词：15 秒竖屏口红广告。
+请使用 $seedance-2-5-director，帮我做一条15秒竖屏口红广告。
 图片1是产品，图片2是女主，视频1只参考运镜。
-前3秒必须抓人，最后停在产品特写，不要字幕。
+前3秒必须抓人，结尾停在产品特写，不要字幕。
 ```
 
-Skill 会返回：
+Skill 会自动判断任务类型、绑定素材职责、安排时间轴、镜头与声音，最后返回可直接粘贴到 Seedance 2.5 的中文提示词。
 
-1. 可直接粘贴的最终提示词；
-2. 平台参数建议；
-3. 素材绑定表；
-4. 风险提示与一个低风险备选版本。
+## 这是什么
 
-### 方式三：不安装，直接套公式
+`seedance-2-5-director` 是一个专门服务 Seedance 2.5 / 即梦视频任务的 **Agent Skill**。
+
+安装后，AI 工具不再只是帮你“润色一段提示词”，而是会按需读取仓库内的任务指南、素材绑定、镜头语言、声音设计、连续性、行业模板和失败排查资料，完成一套导演级工作流。
+
+它可以处理：
+
+- 文生视频、图生视频和多模态参考生视频；
+- 严格首帧、首尾帧、多关键帧和多格分镜；
+- 视频编辑、音频编辑、向前/向后延长和无缝衔接；
+- 人物、产品、道具、运动方向和场景光线的连续性；
+- 中文对白、口型、环境声、动作声和音乐卡点；
+- 已有提示词优化、失败成片诊断和最小修复方案。
+
+## 为什么要装成 Skill
+
+| 普通用法 | 安装 Skill 后 |
+| --- | --- |
+| 每次重新解释 Seedance 的平台和任务 | Agent 先识别参考生成、首尾帧、编辑或延长 |
+| 把所有规则塞进一次对话 | Agent 只按当前任务读取必要资料 |
+| 只在原句上叠加“电影感”等词 | Agent 同时组织素材职责、时间因果、镜头、声音与结束状态 |
+| 失败后整段重写，继续抽卡 | Agent 先找出 1–3 个主要冲突，再给最小修改方案 |
+| 即梦和国际版参数混在一起 | Agent 分开读取和说明不同平台的限制 |
+
+Skill 使用渐进式读取：常驻的 `SKILL.md` 只负责任务路由和输出协议，具体专业知识会根据任务从 `references/`、`templates/` 和 `examples/` 中按需加载，不会每次把整个仓库塞进上下文。
+
+## 安装 Skill
+
+### 推荐：通用安装命令
+
+```bash
+npx skills add HaoXuanAce/seedance-2.5-director
+```
+
+这是首选方式。安装时按命令行提示选择你使用的 AI 工具即可。安装完成后，重启或刷新 AI 工具的 Skill 列表。
+
+### 下载固定版本
+
+每个 [GitHub Release](https://github.com/HaoXuanAce/seedance-2.5-director/releases) 会附带版本化的：
 
 ```text
-【交付规格】时长 + 画幅 + 任务类型 + 是否一镜到底/允许切镜
-【素材绑定】每个 @图片/@视频/@音频 只负责什么；明确不参考什么
-【一句话梗概】主体 + 地点 + 核心事件 + 类型/风格
-【起始状态】人物、物体、镜头和环境在第 0 秒的明确状态
-【时间轴】连续整数秒区间；每段一个主要变化和可见结果
-【摄影】景别 + 机位 + 单一主要运镜 + 转场触发点
-【声音】台词 + 语气 + 环境声 + 动作声 + 音乐策略
-【连续性】身份、服装、道具、空间方向、光线、因果和结束状态
+seedance-2-5-director-vX.Y.Z.skill
 ```
 
-完整写法见 [DIRECTOR-8](references/director-8.md)，可复制骨架见 [通用模板](templates/universal.md)。
+如果你的 AI 工具支持导入 `.skill` 文件，可以直接下载对应版本。这种方式适合离线保存、团队统一版本或需要回滚的场景。
 
-## 一个“模糊需求”如何变成可生成提示词
+### 手动安装
+
+下载或克隆本仓库，将整个目录放到 AI 工具的 Skills 目录下，并保持目录名为：
+
+```text
+seedance-2-5-director
+```
+
+本仓库内置安装器支持的默认位置：
+
+| AI 工具 | Skill 目录 |
+| --- | --- |
+| Codex | `~/.codex/skills/seedance-2-5-director` |
+| Claude Code | `~/.claude/skills/seedance-2-5-director` |
+| 通用 Agent Skills | `~/.agents/skills/seedance-2-5-director` |
+
+> [!IMPORTANT]
+> 不要只复制 `SKILL.md`。`references/`、`templates/` 和 `examples/` 是 Skill 按需读取的知识库，应与 `SKILL.md` 放在同一个 Skill 目录中。
+
+### 确认安装成功
+
+第一次使用时显式指定 Skill：
+
+```text
+请使用 $seedance-2-5-director，把我的想法写成可直接提交到 Seedance 2.5 的提示词。
+```
+
+能正常返回“最终提示词、参数建议、素材绑定和生成前检查”，即表示 Skill 已正常工作。后续只要用户需求明确指向 Seedance，Agent 就可以自动触发。
+
+## 怎么使用
+
+你不需要学习固定指令。像和导演沟通一样，说明平台、时长、画幅、创意与素材即可。信息不完整时，Skill 会尽量直接采用合理默认值，只在缺失内容会显著改变结果时追问。
+
+### 从一句创意开始
+
+```text
+帮我写一条 Seedance 2.5 提示词：
+15秒、9:16、雨夜便利店冰咖啡广告，前3秒要抓人，无字幕。
+```
+
+### 带参考素材
+
+```text
+用 Seedance 2.5 做20秒汽车广告。
+图片1-3是同一辆车的多视图，只锁定车身结构和颜色；
+视频1只参考低机位跟拍路径，不参考车辆、场景和音乐。
+请给我素材绑定表和可直接粘贴的最终提示词。
+```
+
+### 诊断失败结果
+
+```text
+这条 Seedance 视频里产品标签一直变形，女主左右手也在变。
+下面是我原来的提示词和素材清单。
+请找出最可能的原因，只做必要修改，不要整段推倒重写。
+```
+
+### 编辑或延长视频
+
+```text
+把这段视频向后延长8秒。
+保持原人物、服装、雨势、主光方向和镜头速度，
+从原视频最后一帧继续，最后停在门店标志上。
+```
+
+## Skill 会返回什么
+
+默认输出包含：
+
+1. **可直接粘贴的最终提示词**：已组织交付规格、素材、时间轴、镜头、声音和连续性。
+2. **平台与参数建议**：分开即梦网页端和国际版，不混用限制。
+3. **素材绑定表**：说明每个图片、视频和音频负责什么、不参考什么。
+4. **生成前检查**：最多列出 3 个真正会影响成功率的风险。
+5. **低风险备选版**：只在原方案过载、一致性要求过高或你明确需要时提供。
+
+如果你只想要最终提示词，直接说“只输出可粘贴的提示词”即可。
+
+## 导演八步法
+
+Skill 使用 `DIRECTOR-8` 组织视频提示词：
+
+| 步骤 | 处理内容 |
+| --- | --- |
+| D 交付规格 | 平台、任务、时长、画幅、是否允许切镜 |
+| I 输入素材 | 每个素材的唯一主要职责和排除项 |
+| R 故事主轴 | 主体、地点、核心事件和情绪变化 |
+| E 起始状态 | 第 0 秒的人、物、镜头和环境 |
+| C 时间因果 | 连续整数秒区间与每段的可见结果 |
+| T 摄影技术 | 景别、机位、主要运镜和转场触发点 |
+| O 声音编排 | 对白、环境声、动作声、音乐和静默 |
+| R 连续性审核 | 身份、服装、道具、方向、光线、因果和结束状态 |
+
+完整方法见 [DIRECTOR-8](references/director-8.md)。
+
+## 一个简单示例
 
 **原始需求**
 
@@ -186,150 +196,128 @@ Skill 会返回：
 做一个高级感的咖啡广告，镜头酷一点，15秒。
 ```
 
-**优化后的核心结构**
+**Skill 组织后的核心结构**
 
 ```text
-【交付规格】15秒，9:16，写实产品广告，允许3次硬切；不生成字幕。
+【交付规格】15秒，9:16，写实产品广告，允许3次切镜；不生成字幕。
 
-【素材绑定】@图片1 只锁定咖啡罐的瓶型、标签、颜色与Logo位置；
+【素材绑定】@图片1 只锁定咖啡罐的瓶型、标签、颜色与品牌标志位置；
 不参考图片中的背景、光线和摆放角度。
 
-【一句话梗概】雨夜便利店里，一罐冰咖啡从冷柜凝露特写进入通勤者手中，
-用一次拉环爆响完成从疲惫到清醒的情绪转折。
+0-3秒：冷柜白光扫过罐身凝露，标签完整清晰。
+3-7秒：人物用右手取出咖啡，结束时标签朝外。
+7-11秒：拉环打开的爆响与音乐重拍同步，人物从疲惫变为清醒。
+11-15秒：低机位缓慢推近产品，最后一帧停稳1秒。
 
-0-3秒：极近景，冷柜白光扫过罐身凝露……
-3-7秒：侧后方中近景，人物伸手取出咖啡……
-7-11秒：拉环被打开的瞬间做声音匹配剪辑……
-11-15秒：低机位缓慢推近产品，背景车流化为散景……
-
-【连续性】产品标签全程朝向合理且不变形；罐身颜色、Logo位置保持与
-@图片1 一致；人物始终使用右手；雨夜环境连续；最后一帧停稳1秒。
+【连续性】产品标签和配色不变形；人物始终使用右手；
+雨夜环境、运动方向和主光方向保持连续。
 ```
 
-这不是简单“加形容词”，而是减少模型需要猜测的内容。完整版本见 [电商广告案例](examples/product-ad.md)。
+完整版本见 [电商广告案例](examples/product-ad.md)。
 
-## Seedance 2.5 的关键变化
+## 项目内容
 
-以下是本仓库根据官方资料采用的工作假设；具体额度仍以你使用的平台界面和 API 文档为准。
+安装后，Skill 可以按需使用：
 
-| 能力 | 2.5 的提示词影响 |
-| --- | --- |
-| 单条最长 30 秒 | 用连续整数秒时间轴组织叙事；每个时间段只安排一个主要变化 |
-| 最多 50 个参考素材（BytePlus） | 必须做素材—职责显式绑定；主体建议数量仍远低于理论上限 |
-| 整数秒时间戳 | 可写 `0-3秒 / 3-8秒`；不能有空档、重叠或超出总时长 |
-| 多视图主体参考 | 可提供正/侧/背面，但要说明它们属于同一主体 |
-| 视频编辑与音频编辑 | 用“只修改 A，其他保持不变”定义编辑边界 |
-| 前向/后向延长 | 从输入视频的边界状态续写，MOV 更利于音画连续 |
-| 分镜与多关键帧 | 分镜用于高层剧情；需要严格对齐时，把每格作为独立关键帧上传 |
-| 白模视频参考 | 明确只参考走位、机位、节奏、光照变化中的哪些维度 |
+- [SKILL.md](SKILL.md)：任务路由、核心工作流和输出协议；
+- [19 个专业知识模块](references/README.md)：素材、摄影、声音、物理、转场、连续性、失败排查与权利安全；
+- [29 类中文行业模板](templates/README.md)：产品、美妆、食品、3C、汽车、房产、短剧、MV、游戏、工业、企业、医疗等；
+- [20 个完整案例](examples/README.md)：从用户需求、素材清单到最终提示词；
+- [团队生产资料](production/README.md)：创意简报、素材清单、角色/产品圣经、生成日志和评审表。
 
-官方依据和“已确认 / 平台相关 / 待验证”分级见 [资料与事实边界](references/platforms.md)。
+当前仓库包含：**19 个专业知识模块、29 类行业模板、20 个完整案例、30 条机器可读配方、18 个任务评测、24 个正负触发评测、2 个结构化项目**。
 
-## Prompt Linter：生成前先体检
+## 零 Token 精简网页版
 
-无需安装第三方依赖：
+[打开在线精简版](https://haoxuanace.github.io/seedance-2.5-director/)
 
-```bash
-python3 tools/prompt_lint.py examples/prompts/coffee-ad.txt \
-  --duration 15 --platform jimeng
-```
+仓库也提供一个纯浏览器表单版，作为不方便安装 Skill 时的备用入口：
 
-输出示例：
+- 不调用 AI 模型，因此不消耗 Token；
+- 不需要登录或 API Key；
+- 所有文字只保存在当前浏览器；
+- 可以编排素材职责、时间轴并生成固定结构的提示词。
 
-```text
-Seedance Prompt Score: 92/100
-PASS timeline     时间轴从 0 秒连续覆盖到 15 秒
-PASS references   素材引用均有明确职责
-WARN camera       第 7-11 秒同时出现多个主运镜，建议保留一个
-PASS continuity   已声明主体、道具或方向连续性
-```
+> [!NOTE]
+> **网页版是零 Token 精简版，不是项目主体。**它只能按固定规则组织表单，不具备 Skill 的意图理解、专业知识按需读取、失败诊断、追问和方案取舍能力。想获得完整效果，请安装 Agent Skill。
 
-它不会替代审美判断，但能在消耗积分之前抓住最常见的结构错误。
+<details>
+<summary><strong>查看精简网页版截图</strong></summary>
 
-## 仓库结构
+<p align="center">
+  <img src="assets/workbench-preview.jpg" alt="Seedance 2.5 零 Token 精简网页版" width="100%">
+</p>
 
-```text
-seedance-2.5-director/
-├── SKILL.md                  # Agent 的任务路由与输出协议
-├── references/               # 19个按需加载的准确知识模块
-├── templates/                # 29类可复制的通用与行业模板
-├── examples/                 # 20个完整案例与纯提示词样本
-├── library/recipes.json      # 30条可搜索、可推荐的配方
-├── web/                      # 零依赖本地 Prompt 工作台
-├── production/               # 团队创意、素材、圣经、日志和评审表
-├── projects/                 # 可校验、可渲染的结构化项目
-├── schemas/                  # Project 与 Recipe JSON Schema
-├── tools/                    # Linter、配方推荐、项目渲染、仓库检查
-├── tests/                    # 29项工具与仓库结构测试
-└── evals/                    # 18项任务评测 + 24项触发评测
-```
+</details>
 
-新增行业内容时，优先增加模板、案例和 `recipes.json` 条目，不要持续膨胀 `SKILL.md`。详见 [贡献指南](CONTRIBUTING.md)。
+## 重要边界
 
-要新增一个可持续维护的垂类，请按 [内容包扩展指南](docs/extension-guide.md) 同步补齐模板、案例、配方、评测、导航和验证。配方字段与版本约定见 [配方库说明](library/README.md)，结构化数据见 [Schema 说明](schemas/README.md)。
-
-## 质量原则
-
-- **先选任务，再写提示词**：参考生成、严格首尾帧、编辑、延长的参数锁定不同。
-- **素材各司其职**：每个引用都写“参考什么”，必要时再写“不参考什么”。
-- **写变化，不写静态海报**：视频提示词的核心是状态如何随时间变化。
-- **一段一个主动作**：短时间内堆叠动作会导致漏执行、乱切和物理错误。
-- **结尾必须可见**：明确最终人物、物体和镜头位置，为续写和剪辑留接口。
-- **把事实与经验分开**：官方参数可追溯；经验规则标为建议，不冒充硬限制。
-
-## 路线图
-
-- [x] 中文 Agent Skill 与渐进式知识库
-- [x] 参考生成、分镜、编辑、延长、白模渲染指南
-- [x] 中文行业模板与完整案例
-- [x] Prompt Linter、单元测试与 CI
-- [x] 零依赖本地 Web 提示词工作台
-- [x] 配方检索推荐与 JSON 项目渲染
-- [x] 团队生产工具包与系列化生产指南
-- [x] 汽车、房产、餐饮、游戏、工业、非遗、文旅、企业、医疗、玩具、农业与节庆垂类
-- [ ] 社区案例画廊（带输入素材说明和成片链接）
-- [ ] 版本化模型/平台兼容矩阵
-- [ ] 中英双语 Skill
+- 本项目生成和优化提示词，不会代替即梦或 Seedance 平台生成视频。
+- 本项目不要求你提供 Seedance 账号、Cookie、Token 或 API Key。
+- 即梦网页端和国际版的参数、素材数量和任务入口可能不同，详见 [平台与参数](references/platforms.md)。
+- 首批案例中标注为“待实测”的内容用于展示结构，不伪造成片，也不承诺一次成功。
+- 真人、声音、品牌、医疗和纪实内容需要确认授权与当前平台规则。
 
 ## 常见问题
 
 <details>
-<summary><strong>这是字节跳动或即梦的官方项目吗？</strong></summary>
+<summary><strong>安装 Skill 后还需要运行其他程序吗？</strong></summary>
+
+不需要。普通用户安装 Skill 后直接在 AI 工具中说需求即可。仓库内的检查脚本、结构化项目和测试主要用于仓库维护、批量生产和贡献验证。
+
+</details>
+
+<details>
+<summary><strong>Skill 会消耗 Token 吗？</strong></summary>
+
+Skill 由你当前的 AI 工具执行，会使用该 AI 工具的模型和上下文。它会按任务加载必要资料，避免无差别读取整个知识库。如果你希望完全不调用 AI 模型，可使用零 Token 精简网页版。
+
+</details>
+
+<details>
+<summary><strong>这是字节跳动或即梦的官方 Skill 吗？</strong></summary>
 
 不是。这是独立开源社区项目。官方确认的参数会附来源，商标和产品名称归各自权利人所有，详见 [NOTICE](NOTICE.md)。
+
 </details>
 
 <details>
-<summary><strong>它可以直接生成视频吗？</strong></summary>
+<summary><strong>成片失败时怎么用？</strong></summary>
 
-不可以。Web 工作台和 Agent Skill 生成的是可提交给 Seedance 2.5 的 Prompt；真正生成仍在你使用的即梦网页端、BytePlus/ModelArk 或其他合法平台完成。
+将原提示词、素材职责、平台与可见问题一起交给 Skill。Skill 会按“症状 → 可能原因 → 最小修改”处理，优先删除冲突和过载，而不是继续堆词。
+
 </details>
+
+## 维护者与贡献者
+
+普通用户可以跳过本节。仓库内的 `tools/`、`tests/`、`evals/`、`projects/` 和 `schemas/` 用于维护 Skill 质量、验证触发边界和支持团队生产，不是普通使用 Skill 的前置条件。
+
+开始贡献前请阅读 [贡献指南](CONTRIBUTING.md) 和 [内容包扩展指南](docs/extension-guide.md)。提交实测案例时，请说明平台、日期、时长、画幅、素材职责、生成轮数和已知限制。
 
 <details>
-<summary><strong>为什么案例都写“待实测”？</strong></summary>
+<summary><strong>展开仓库工程结构</strong></summary>
 
-首批案例用于展示完整结构，但目前没有随仓库附上可验证成片。与其伪造成功率，本项目选择明确标注。真实发布前会优先补 3-5 个带平台、日期、素材职责和迭代记录的案例。
+```text
+seedance-2.5-director/
+├── SKILL.md                  # Skill 任务路由与输出协议
+├── references/               # 19个按需加载的知识模块
+├── templates/                # 29类中文行业模板
+├── examples/                 # 20个完整案例
+├── production/               # 团队生产资料
+├── web/                      # 零 Token 精简网页版
+├── tools/                    # 维护、体检与打包工具
+├── tests/                    # 29项工具与仓库结构测试
+└── evals/                    # 任务评测与触发评测
+```
+
 </details>
 
-<details>
-<summary><strong>即梦网页端和 BytePlus 参数为什么不同？</strong></summary>
+## 发布与联系
 
-模型能力不等于每个产品入口都开放同样的参数和额度。本仓库在 [平台与参数](references/platforms.md) 中分开维护，提交生成前仍要核对当前界面。
-</details>
-
-<details>
-<summary><strong>会上传我的 Prompt 或素材吗？</strong></summary>
-
-不会。核心 Python 工具和 Web 工作台都在本地运行；工作台只把文字草稿保存在浏览器 `localStorage`。仓库不要求 API Key。
-</details>
-
-## 贡献
-
-欢迎提交你实际跑通过的模板、失败修复经验和平台参数更新。每个案例应说明平台、日期、时长、画幅、素材职责和已知限制；不要只提交一段无法复现的“神奇提示词”。
-
-请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。发现参数变化时，请附官方来源或产品界面截图。遇到问题可查看 [求助方式](SUPPORT.md)；品牌归属和非官方声明见 [NOTICE](NOTICE.md)。
-
-准备创建公开仓库？从准备账号、测试、提交、推送到首个 Release，直接照着根目录的 [发布说明.md](发布说明.md) 操作。简版设置见 [GitHub 发布清单](docs/launch-checklist.md)，针对小红书、B站、V2EX、掘金、知乎和中文开源社区的节奏与文案见 [中国用户发布与增长手册](docs/china-launch-playbook.md)。
+- 安装或使用问题：[求助方式](SUPPORT.md)
+- 安全问题：[安全政策](SECURITY.md)
+- 版本变更：[CHANGELOG](CHANGELOG.md)
+- 仓库发布：[从建仓到发布](发布说明.md)
 
 ## 资料来源
 
@@ -341,13 +329,12 @@ seedance-2.5-director/
 
 ## 许可
 
-[MIT](LICENSE) © 2026 Contributors
+[MIT](LICENSE) © 2026 HaoXuanAce and contributors
 
 Seedance、即梦、剪映、字节跳动及相关名称和商标归各自权利人所有。本仓库是独立社区项目，与相关公司不存在隶属、合作或官方背书关系。
 
 ---
 
 <p align="center">
-  如果它帮你少抽一次卡、少浪费一次积分，欢迎点一个 ⭐。<br>
-  Star 会让更多中文创作者找到一套真正可复用的 Seedance 工作流。
+  如果这个 Skill 帮你少浪费一次生成积分，欢迎点一个 ⭐。
 </p>

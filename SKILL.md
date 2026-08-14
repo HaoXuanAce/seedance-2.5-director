@@ -1,7 +1,7 @@
 ---
 name: seedance-2-5-director
 description: 为 Seedance 2.5（即梦/豆包视频、火山引擎或 BytePlus ModelArk）创作、改写、诊断可直接生成的视频提示词。只要目标模型是 Seedance，且用户提到图生视频、参考生视频、多模态素材、30秒叙事、视频/音频编辑、前后延长、首尾帧、分镜、关键帧、白模、运镜复刻、音画同步、角色或产品一致性，就应使用；用户没有说“提示词”，但希望把创意、脚本、素材清单或失败结果变成可执行视频方案时也使用。若用户明确要操作剪映/Premiere、编写 API 集成、查询价格，或目标是可灵、Runway、Veo、Midjourney 等其他模型，则不触发。中文优先输出素材绑定、整数秒时间轴、摄影、声音、连续性、平台参数建议和最小失败修复。
-compatibility: 核心方法无需工具；本地检查和项目渲染需要 Python 3.9+，Web 工作台需要现代浏览器。
+compatibility: 安装到支持 Agent Skills 的 AI 工具后即可使用；核心能力不需要额外脚本、API Key 或 Web 服务。
 ---
 
 # Seedance 2.5 Director
@@ -154,17 +154,9 @@ compatibility: 核心方法无需工具；本地检查和项目渲染需要 Pyth
 - 最终状态是否明确？编辑任务是否写了“其余保持不变”？
 - 是否混用了不同平台的素材上限或输出参数？
 
-可在本仓库中使用 `python3 tools/prompt_lint.py <文件> --duration <秒数>` 做结构检查。
+用户不需要运行本地脚本。依据上述质量闸门在回复前直接完成结构检查。
 
 需要快速复用时，可从 `references/prompt-patterns.md` 选取对应片段，但必须根据当前任务改写，不能机械拼接。团队批量生产时，优先用 `projects/*.project.json` 和 `production/` 工作表记录素材版本、状态继承、生成结果与审核结论；不要把长期状态全部塞进单次 Prompt。
-
-## 本地工具路由
-
-- 用户想浏览器可视化编排：使用 `web/index.html` 的本地工作台；
-- 用户想从场景找模板：运行 `python3 tools/recipe_cli.py recommend "需求"`；
-- 用户想版本管理或批量渲染：使用 `tools/project_cli.py` 与 `projects/`；
-- 用户给出成品 Prompt 要体检：使用 `tools/prompt_lint.py`；
-- 维护仓库或新增内容：运行单元测试与 `tools/check_repo.py`。
 
 ## 边界
 
